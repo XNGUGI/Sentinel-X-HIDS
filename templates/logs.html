@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Sentinel-X | Logs</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<aside class="sidebar">
+
+<h1>SENTINEL-X</h1>
+
+<p class="version">Host Intrusion Detection</p>
+
+<hr>
+
+<ul>
+
+<li><a href="/dashboard">🏠 Dashboard</a></li>
+<li><a href="/processes">🖥 Processes</a></li>
+<li><a href="/network">🌐 Network</a></li>
+<li><a href="/alerts">🚨 Alerts</a></li>
+<li><a href="/logs">📜 Logs</a></li>
+<li><a href="/forensics">🧪 Forensics</a></li>
+<li><a href="/reports">📊 Reports</a></li>
+<li><a href="/settings">⚙ Settings</a></li>
+
+</ul>
+
+<a href="/logout" class="logout">
+Logout
+</a>
+
+</aside>
+
+<main class="main">
+
+<header>
+
+<h2>📜 SYSTEM LOGS</h2>
+
+<p>Audit Trail</p>
+
+</header>
+
+<section class="panel">
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Event</th>
+
+<th>User</th>
+
+<th>Process</th>
+
+<th>Description</th>
+
+<th>Time</th>
+
+</tr>
+
+{% for log in logs %}
+
+<tr>
+
+<td>{{ log.id }}</td>
+
+<td>{{ log.event }}</td>
+
+<td>{{ log.username }}</td>
+
+<td>{{ log.process_name }}</td>
+
+<td>{{ log.description }}</td>
+
+<td>{{ log.timestamp }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</section>
+
+</main>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,499 @@
+/* =========================
+   SENTINEL-X CYBER THEME
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas, "Courier New", monospace;
+}
+
+body{
+
+    background:#050505;
+
+    color:#00ff66;
+
+    overflow-x:hidden;
+}
+
+/* Layout */
+
+.container{
+
+    display:flex;
+
+    min-height:100vh;
+
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:230px;
+    background:#000;
+    border-right:2px solid #00ff66;
+    padding:20px;
+    min-height:100vh;
+}
+
+.logo{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+}
+
+.logo h1{
+
+    color:#00ff66;
+
+    font-size:30px;
+
+    text-shadow:0 0 20px #00ff66;
+
+}
+
+.logo p{
+
+    color:#7dffb0;
+
+    font-size:12px;
+
+    margin-top:10px;
+
+}
+
+.sidebar nav{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+.sidebar a{
+
+    color:#00ff66;
+
+    text-decoration:none;
+
+    padding:14px;
+
+    border:1px solid #008f45;
+
+    transition:.3s;
+
+}
+
+.sidebar a:hover{
+
+    background:#00ff66;
+
+    color:#000;
+
+    box-shadow:0 0 20px #00ff66;
+
+}
+
+/* Main */
+
+.content{
+    flex:1;
+    padding:18px;
+    overflow-x:auto;
+}
+
+/* Header */
+
+.topbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    border:1px solid #00ff66;
+
+    padding:20px;
+
+    margin-bottom:25px;
+
+    box-shadow:0 0 15px #00ff66;
+
+}
+
+.topbar h2{
+
+    color:#00ff66;
+
+    font-size:26px;
+
+}
+
+.topbar p{
+
+    color:#8cffb8;
+
+    margin-top:5px;
+
+}
+
+.system-info{
+
+    text-align:right;
+
+}
+
+.system-info div{
+
+    margin-bottom:10px;
+
+}
+
+/* Cards */
+
+.overview{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+    margin-bottom:20px;
+}
+.stat-card{
+
+    background:#000;
+
+    border:1px solid #00ff66;
+
+    padding:20px;
+
+    text-align:center;
+
+    box-shadow:0 0 15px #00ff66;
+
+}
+
+.stat-card h3{
+
+    color:#7dffb0;
+
+}
+
+.stat-card h1{
+
+    font-size:40px;
+
+    margin:20px 0;
+
+    color:#00ff66;
+
+}
+
+/* Threat */
+
+.status-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.status-card{
+
+    background:#000;
+
+    border:1px solid #00ff66;
+
+    padding:20px;
+
+    text-align:center;
+
+    box-shadow:0 0 15px #00ff66;
+
+}
+
+.status-green{
+
+    color:#00ff66;
+
+    font-size:42px;
+
+    font-weight:bold;
+
+}
+
+.status-orange{
+
+    color:orange;
+
+    font-size:42px;
+
+    font-weight:bold;
+
+}
+
+.status-red{
+
+    color:red;
+
+    font-size:42px;
+
+    font-weight:bold;
+
+}
+
+/* Active Dot */
+
+.online{
+
+    font-size:22px;
+
+}
+
+.dot{
+
+    width:15px;
+
+    height:15px;
+
+    background:#00ff66;
+
+    border-radius:50%;
+
+    display:inline-block;
+
+    animation:blink 1s infinite;
+
+}
+
+@keyframes blink{
+
+0%{
+
+opacity:1;
+
+}
+
+50%{
+
+opacity:.2;
+
+}
+
+100%{
+
+opacity:1;
+
+}
+
+}
+
+/* Panels */
+
+.panel{
+
+    background:#000;
+
+    border:1px solid #00ff66;
+
+    padding:20px;
+
+    margin-top:25px;
+
+    box-shadow:0 0 15px #00ff66;
+
+}
+
+.panel h2{
+
+    margin-bottom:20px;
+
+}
+
+/* Tables */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+th{
+
+    background:#002b12;
+
+    color:#00ff66;
+
+    padding:12px;
+
+    border:1px solid #00ff66;
+
+}
+
+td{
+
+    padding:12px;
+
+    border:1px solid #006b35;
+
+}
+
+tr:hover{
+
+    background:#003d1b;
+
+}
+
+/* Buttons */
+
+.quick-actions{
+
+    margin-top:25px;
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.quick-actions button{
+
+    flex:1;
+
+    background:#000;
+
+    color:#00ff66;
+
+    border:1px solid #00ff66;
+
+    padding:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:17px;
+
+}
+
+.quick-actions button:hover{
+
+    background:#00ff66;
+
+    color:#000;
+
+    box-shadow:0 0 25px #00ff66;
+
+}/* ================= CHARTS ================= */
+
+.charts{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+
+gap:20px;
+
+}
+
+.chart-box{
+
+background:#050505;
+
+padding:20px;
+
+border:1px solid #00ff66;
+
+height:320px;
+
+}
+
+.chart-box h3{
+
+margin-bottom:15px;
+
+text-align:center;
+
+color:#00ff66;
+
+}
+
+canvas{
+
+width:100% !important;
+
+height:240px !important;
+
+}
+.action-btn{
+    display:inline-block;
+    width:220px;
+    text-align:center;
+    padding:15px;
+    margin:10px;
+    text-decoration:none;
+
+    color:#00ff66;
+
+    border:2px solid #00ff66;
+
+    background:black;
+
+    font-size:18px;
+
+    transition:.3s;
+
+    box-shadow:0 0 10px #00ff66;
+}
+
+.action-btn:hover{
+
+    background:#00ff66;
+
+    color:black;
+
+    box-shadow:0 0 30px #00ff66;
+
+    transform:scale(1.05);
+
+}
+/* ===========================
+   LIVE EVENT LOG TERMINAL
+=========================== */
+
+.terminal{
+
+    background:#050505;
+
+    color:#00ff66;
+
+    border:2px solid #00ff66;
+
+    padding:20px;
+
+    height:250px;
+
+    overflow-y:auto;
+
+    font-family:Consolas, monospace;
+
+    font-size:14px;
+
+    box-shadow:0 0 20px rgba(0,255,102,.3);
+
+}
+
+.terminal div{
+
+    padding:4px 0;
+
+    border-bottom:1px solid rgba(0,255,102,.15);
+
+}

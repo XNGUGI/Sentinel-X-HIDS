@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sentinel-X | Processes</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h1>SENTINEL-X</h1>
+
+        <p class="version">
+            Host Intrusion Detection
+        </p>
+
+        <hr>
+
+        <ul>
+
+            <li><a href="/dashboard">🏠 Dashboard</a></li>
+
+            <li><a href="/processes">🖥 Processes</a></li>
+
+            <li><a href="/network">🌐 Network</a></li>
+
+            <li><a href="/alerts">🚨 Alerts</a></li>
+
+            <li><a href="/logs">📜 Logs</a></li>
+
+            <li><a href="/forensics">🧪 Forensics</a></li>
+
+            <li><a href="/reports">📊 Reports</a></li>
+
+            <li><a href="/settings">⚙ Settings</a></li>
+
+        </ul>
+
+        <a href="/logout" class="logout">
+            Logout
+        </a>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header>
+
+            <div>
+
+                <h2>🖥 PROCESS MONITOR</h2>
+
+                <p>Live Running Processes</p>
+
+            </div>
+
+            <div class="status">
+
+                👤 {{ username }}
+
+            </div>
+
+        </header>
+
+        <section class="panel">
+
+            <h2>Running Processes</h2>
+
+            <table>
+
+                <tr>
+
+                    <th>PID</th>
+
+                    <th>Process</th>
+
+                    <th>CPU %</th>
+
+                    <th>Memory %</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+                {% for process in processes %}
+
+                <tr>
+
+                    <td>{{ process.pid }}</td>
+
+                    <td>{{ process.name }}</td>
+
+                    <td>{{ process.cpu }}</td>
+
+                    <td>{{ process.memory }}</td>
+
+                    <td>
+
+                        {% if process.name.lower() in [
+                        'powershell.exe',
+                        'cmd.exe',
+                        'nc.exe',
+                        'netcat.exe',
+                        'mimikatz.exe',
+                        'wmic.exe'
+                        ] %}
+
+                        <span style="color:red;font-weight:bold;">
+                            ⚠ Suspicious
+                        </span>
+
+                        {% else %}
+
+                        <span style="color:lime;">
+                            ✔ Running
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

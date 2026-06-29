@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Forensics</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<aside class="sidebar">
+
+<h1>SENTINEL-X</h1>
+
+<hr>
+
+<ul>
+
+<li><a href="/dashboard">🏠 Dashboard</a></li>
+
+<li><a href="/processes">🖥 Processes</a></li>
+
+<li><a href="/network">🌐 Network</a></li>
+
+<li><a href="/alerts">🚨 Alerts</a></li>
+
+<li><a href="/logs">📜 Logs</a></li>
+
+<li><a href="/forensics">🧪 Forensics</a></li>
+
+<li><a href="/reports">📊 Reports</a></li>
+
+<li><a href="/settings">⚙ Settings</a></li>
+
+</ul>
+
+<a href="/logout" class="logout">Logout</a>
+
+</aside>
+
+<main class="main">
+
+<h2>🧪 Digital Forensics</h2>
+
+<p>Welcome {{ username }}</p>
+
+<div class="panel">
+
+<h3>Evidence Collection</h3>
+
+<p>No forensic evidence collected yet.</p>
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+
+</html>

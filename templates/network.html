@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sentinel-X | Network</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h1>SENTINEL-X</h1>
+
+        <p class="version">Host Intrusion Detection</p>
+
+        <hr>
+
+        <ul>
+
+            <li><a href="/dashboard">🏠 Dashboard</a></li>
+            <li><a href="/processes">🖥 Processes</a></li>
+            <li><a href="/network">🌐 Network</a></li>
+            <li><a href="/alerts">🚨 Alerts</a></li>
+            <li><a href="/logs">📜 Logs</a></li>
+            <li><a href="/forensics">🧪 Forensics</a></li>
+            <li><a href="/reports">📊 Reports</a></li>
+            <li><a href="/settings">⚙ Settings</a></li>
+
+        </ul>
+
+        <a href="/logout" class="logout">Logout</a>
+
+    </aside>
+
+    <main class="main">
+
+        <header>
+
+            <h2>🌐 LIVE NETWORK MONITOR</h2>
+
+            <p>Current Active Connections</p>
+
+        </header>
+
+        <section class="panel">
+
+            <table>
+
+                <tr>
+
+                    <th>Process</th>
+
+                    <th>PID</th>
+
+                    <th>Local Address</th>
+
+                    <th>Remote Address</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+                {% for conn in connections %}
+
+                <tr>
+
+                    <td>{{ conn.process }}</td>
+
+                    <td>{{ conn.pid }}</td>
+
+                    <td>{{ conn.local }}</td>
+
+                    <td>{{ conn.remote }}</td>
+
+                    <td>{{ conn.status }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sentinel-X | Alerts</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<aside class="sidebar">
+
+<h1>SENTINEL-X</h1>
+
+<p class="version">Host Intrusion Detection</p>
+
+<hr>
+
+<ul>
+
+<li><a href="/dashboard">🏠 Dashboard</a></li>
+
+<li><a href="/processes">🖥 Processes</a></li>
+
+<li><a href="/network">🌐 Network</a></li>
+
+<li><a href="/alerts">🚨 Alerts</a></li>
+
+<li><a href="/logs">📜 Logs</a></li>
+
+<li><a href="/forensics">🧪 Forensics</a></li>
+
+<li><a href="/reports">📊 Reports</a></li>
+
+<li><a href="/settings">⚙ Settings</a></li>
+
+</ul>
+
+<a href="/logout" class="logout">Logout</a>
+
+</aside>
+
+<main class="main">
+
+<header>
+
+<h2>🚨 SECURITY ALERTS</h2>
+
+<p>Detected Threats</p>
+
+</header>
+
+<section class="panel">
+
+<table>
+
+<tr>
+
+<th>Attack</th>
+
+<th>Method</th>
+
+<th>Severity</th>
+
+<th>Process</th>
+
+<th>PID</th>
+
+</tr>
+
+{% for alert in alerts %}
+
+<tr>
+
+<td>{{ alert.attack }}</td>
+
+<td>{{ alert.method }}</td>
+
+<td>
+
+{% if alert.severity == "HIGH" %}
+
+<span style="color:red;font-weight:bold;">
+🔴 HIGH
+</span>
+
+{% elif alert.severity == "MEDIUM" %}
+
+<span style="color:orange;font-weight:bold;">
+🟠 MEDIUM
+</span>
+
+{% else %}
+
+<span style="color:lime;font-weight:bold;">
+🟢 LOW
+</span>
+
+{% endif %}
+
+</td>
+
+<td>{{ alert.process }}</td>
+
+<td>{{ alert.pid }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</section>
+
+</main>
+
+</div>
+
+</body>
+
+</html>
