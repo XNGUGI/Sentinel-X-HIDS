@@ -1,68 +1,72 @@
 import psutil
-from mailer import send_alert
-from alert_state import sent_alerts
-from logger import write_log
+from database import get_connection
 
-# Suspicious process names
-SUSPICIOUS_PROCESSES = [
-    "powershell.exe",
-    "cmd.exe",
+SUSPICIOUS = [
+
+    "mimikatz",
     "nc.exe",
-    "netcat.exe",
-    "mimikatz.exe",
-    "psexec.exe",
-    "svhost.exe",      # common malware typo
-    "ncat.exe",
-    "wmic.exe"
+    "netcat",
+    "meterpreter",
+    "powershell",
+    "cmd.exe",
+    "keylogger",
+    "backdoor",
+    "reverse_shell",
+    "crypto",
+    "miner",
+    "hacktool",
+    "psexec",
+    "ncat",
+    "hydra",
+    "john",
+    "aircrack",
+    "wireshark"
+
 ]
 
 
 def detect_attacks():
 
-    alerts = []
+    conn = get_connection()
+    cursor = conn.cursor()
 
-    for process in psutil.process_iter(['pid', 'name', 'cpu_percent']):
+    for process in psutil.process_iter(["pid","name"]):
 
         try:
-            name = process.info['name']
 
-            if not name:
-                continue
+            name = process.info["name"].lower()
 
-            name = name.lower()
+            for threat in SUSPICIOUS:
 
-            if name in SUSPICIOUS_PROCESSES:
+                if threat in name:
 
-                alerts.append({
-                    "attack": "Suspicious Process",
-                    "method": f"{name} is commonly used in cyber attacks.",
-                    "severity": "HIGH",
-                    "process": name,
-                    "pid": process.info["pid"]
-                })
-                write_log(
-    "HIGH",
-    f"Suspicious process detected: {name}"
-)
+                    cursor.execute("""
 
-                # Send only one email for each process
-                if name not in sent_alerts:
+                    INSERT INTO alerts(
 
-                    send_alert(
-                        "safetyhidsalerts@gmail.com",
-                        "Suspicious Process",
-                        "HIGH",
-                        name,
-                        f"The process {name} was detected and may indicate malicious activity."
+                        alert_type,
+                        severity,
+                        description,
+                        process_name
+
                     )
 
-                    sent_alerts.add(name)
+                    VALUES(?,?,?,?)
 
-        except (
-            psutil.NoSuchProcess,
-            psutil.AccessDenied,
-            psutil.ZombieProcess
-        ):
+                    """,
+
+                    (
+
+                        "Suspicious Process",
+                        "HIGH",
+                        f"Detected {name}",
+                        name
+
+                    ))
+
+        except:
+
             pass
 
-    return alerts
+    conn.commit()
+    conn.close()

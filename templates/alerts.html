@@ -1,66 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
+{% block title %}Security Alerts{% endblock %}
 
-<meta charset="UTF-8">
+{% block content %}
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<h1>🚨 Security Incident Center</h1>
 
-<title>Sentinel-X | Alerts</title>
+<div class="cards">
 
-<link rel="stylesheet"
-href="{{ url_for('static', filename='style.css') }}">
+    <div class="card">
+        <h3>Critical</h3>
+        <h1 style="color:red;">
+            {{ alerts|selectattr('severity','equalto','Critical')|list|length }}
+        </h1>
+    </div>
 
-</head>
+    <div class="card">
+        <h3>High</h3>
+        <h1 style="color:orange;">
+            {{ alerts|selectattr('severity','equalto','High')|list|length }}
+        </h1>
+    </div>
 
-<body>
+    <div class="card">
+        <h3>Medium</h3>
+        <h1 style="color:yellow;">
+            {{ alerts|selectattr('severity','equalto','Medium')|list|length }}
+        </h1>
+    </div>
 
-<div class="container">
+    <div class="card">
+        <h3>Total Alerts</h3>
+        <h1>{{ alerts|length }}</h1>
+    </div>
 
-<aside class="sidebar">
+</div>
 
-<h1>SENTINEL-X</h1>
+<div class="panel">
 
-<p class="version">Host Intrusion Detection</p>
-
-<hr>
-
-<ul>
-
-<li><a href="/dashboard">🏠 Dashboard</a></li>
-
-<li><a href="/processes">🖥 Processes</a></li>
-
-<li><a href="/network">🌐 Network</a></li>
-
-<li><a href="/alerts">🚨 Alerts</a></li>
-
-<li><a href="/logs">📜 Logs</a></li>
-
-<li><a href="/forensics">🧪 Forensics</a></li>
-
-<li><a href="/reports">📊 Reports</a></li>
-
-<li><a href="/settings">⚙ Settings</a></li>
-
-</ul>
-
-<a href="/logout" class="logout">Logout</a>
-
-</aside>
-
-<main class="main">
-
-<header>
-
-<h2>🚨 SECURITY ALERTS</h2>
-
-<p>Detected Threats</p>
-
-</header>
-
-<section class="panel">
+<h2>Active Security Incidents</h2>
 
 <table>
 
@@ -68,13 +46,13 @@ href="{{ url_for('static', filename='style.css') }}">
 
 <th>Attack</th>
 
-<th>Method</th>
-
 <th>Severity</th>
 
 <th>Process</th>
 
-<th>PID</th>
+<th>Status</th>
+
+<th>Action</th>
 
 </tr>
 
@@ -82,37 +60,23 @@ href="{{ url_for('static', filename='style.css') }}">
 
 <tr>
 
-<td>{{ alert.attack }}</td>
+<td>{{ alert.alert_type }}</td>
 
-<td>{{ alert.method }}</td>
+<td>{{ alert.severity }}</td>
+
+<td>{{ alert.process_name }}</td>
+
+<td>
+<span style="color:red;">
+OPEN
+</span>
+</td>
 
 <td>
 
-{% if alert.severity == "HIGH" %}
-
-<span style="color:red;font-weight:bold;">
-🔴 HIGH
-</span>
-
-{% elif alert.severity == "MEDIUM" %}
-
-<span style="color:orange;font-weight:bold;">
-🟠 MEDIUM
-</span>
-
-{% else %}
-
-<span style="color:lime;font-weight:bold;">
-🟢 LOW
-</span>
-
-{% endif %}
+<button>Investigate</button>
 
 </td>
-
-<td>{{ alert.process }}</td>
-
-<td>{{ alert.pid }}</td>
 
 </tr>
 
@@ -120,12 +84,6 @@ href="{{ url_for('static', filename='style.css') }}">
 
 </table>
 
-</section>
-
-</main>
-
 </div>
 
-</body>
-
-</html>
+{% endblock %}

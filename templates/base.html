@@ -15,100 +15,48 @@
 
 <div class="container">
 
-    <!-- ================= SIDEBAR ================= -->
+    <div class="sidebar">
 
-    <aside class="sidebar">
+        <h2>🛡 Sentinel-X</h2>
 
-        <div class="logo">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/alerts">Alerts</a>
+        <a href="/threat-intelligence">🌍 Threat Intelligence</a>
+        <a href="/processes">Processes</a>
+        <a href="/network">Network</a>
+        <a href="/logs">Logs</a>
+        <a href="/forensics">Forensics</a>
+        <a href="/logout">Logout</a>
+        <a href="/hosts">Protected Hosts</a>
+        <a href="/database">🗄 Database</a>
+        <a href="/users">👥 User Management</a>
 
-            <h1>SENTINEL-X</h1>
+    </div>
 
-            <p>HOST INTRUSION DETECTION</p>
+    <div class="main">
+
+        <div class="topbar">
+
+            <div class="title">
+                Security Operations Center
+            </div>
+
+            <div class="user-info">
+
+                <span>👤 {{ session.username }}</span>
+
+                <span class="status">🟢 Online</span>
+
+            </div>
 
         </div>
 
-        <nav>
+        {% block content %}
+        {% endblock %}
 
-            <a href="/dashboard">🏠 Dashboard</a>
-
-            <a href="/processes">🖥 Processes</a>
-
-            <a href="/network">🌐 Network</a>
-
-            <a href="/alerts">🚨 Alerts</a>
-
-            <a href="/logs">📜 Logs</a>
-
-            <a href="/forensics">🧪 Forensics</a>
-
-            <a href="/reports">📊 Reports</a>
-
-            <a href="/settings">⚙ Settings</a>
-
-            <a href="/logout">⏻ Logout</a>
-
-        </nav>
-
-    </aside>
-
-    <!-- ================= MAIN ================= -->
-
-    <main class="content">
-
-        <header class="topbar">
-
-            <div>
-
-                <h2>HOST-BASED INTRUSION DETECTION SYSTEM</h2>
-
-                <p>REAL-TIME MONITORING AND THREAT DETECTION</p>
-
-            </div>
-
-            <div class="system-info">
-
-                <div>
-
-                    SYSTEM TIME
-
-                    <span id="clock"></span>
-
-                </div>
-
-                <div>
-
-                    USER
-
-                    <span>{{ username }}</span>
-
-                </div>
-
-                <div>
-
-                    SESSION
-
-                    <span id="session-id"></span>
-
-                </div>
-
-            </div>
-
-        </header>
-
-      {% block content %}
-
-{% endblock %}
-
-</main>
+    </div>
 
 </div>
 
-<!-- Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<!-- Dashboard JavaScript -->
-<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
-
 </body>
-
 </html>

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Threat Intelligence{% endblock %}
+
+{% block content %}
+
+<h1>🌍 Threat Intelligence Center</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3>Known Threats</h3>
+<h1>{{ threats|length }}</h1>
+</div>
+
+<div class="card">
+<h3>Blocked IPs</h3>
+<h1>42</h1>
+</div>
+
+<div class="card">
+<h3>Global Risk</h3>
+<h1 style="color:red;">HIGH</h1>
+</div>
+
+<div class="card">
+<h3>IOC Database</h3>
+<h1>1,254</h1>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h2>Live Threat Feed</h2>
+
+<table>
+
+<tr>
+
+<th>IP Address</th>
+
+<th>Country</th>
+
+<th>Threat</th>
+
+<th>Risk</th>
+
+</tr>
+
+{% for threat in threats %}
+
+<tr>
+
+<td>{{ threat.ip }}</td>
+
+<td>{{ threat.country }}</td>
+
+<td>{{ threat.threat }}</td>
+
+<td>{{ threat.risk }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

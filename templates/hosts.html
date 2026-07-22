@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Protected Hosts{% endblock %}
+
+{% block content %}
+
+<h1>🖥 Protected Hosts</h1>
+
+<div class="panel">
+
+<table>
+
+<tr>
+    <th>Hostname</th>
+    <th>IP Address</th>
+    <th>Operating System</th>
+    <th>Status</th>
+    <th>Risk Score</th>
+</tr>
+
+{% for host in hosts %}
+
+<tr>
+    <td>{{ host.hostname }}</td>
+    <td>{{ host.ip }}</td>
+    <td>{{ host.os }}</td>
+    <td>{{ host.status }}</td>
+    <td>{{ host.risk }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

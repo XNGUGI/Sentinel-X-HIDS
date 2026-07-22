@@ -1,204 +1,158 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard - Sentinel-X{% endblock %}
+{% block title %}Sentinel-X Dashboard{% endblock %}
 
 {% block content %}
 
-<!-- ================= SYSTEM OVERVIEW ================= -->
+<h1>🛡 Sentinel-X Security Operations Center</h1>
+<p>Real-time monitoring of endpoints and security events.</p>
 
-<section class="overview">
+<!-- Security Cards -->
+<div class="cards">
 
-    <div class="stat-card">
-        <h3>CPU USAGE</h3>
-        <h1>{{ system.cpu }}%</h1>
-        <small>Real-Time Processor Load</small>
-    </div>
-
-    <div class="stat-card">
-        <h3>MEMORY</h3>
-        <h1>{{ system.memory }}%</h1>
-        <small>RAM Utilization</small>
-    </div>
-
-    <div class="stat-card">
-        <h3>PROCESSES</h3>
-        <h1>{{ system.processes }}</h1>
-        <small>Running Processes</small>
-    </div>
-
-    <div class="stat-card">
-        <h3>NETWORK</h3>
-        <h1>{{ system.connections }}</h1>
-        <small>Live Connections</small>
-    </div>
-
-</section>
-
-<!-- ================= THREAT STATUS ================= -->
-
-<section class="status-row">
-
-    <div class="status-card">
-
-        <h2>THREAT LEVEL</h2>
-
+    <div class="card">
+        <h3>Threat Level</h3>
         {% if alerts|length == 0 %}
-
-            <div class="status-green">LOW</div>
-
-        {% elif alerts|length < 3 %}
-
-            <div class="status-orange">MEDIUM</div>
-
+            <h2 style="color:#00ff88;">LOW</h2>
+        {% elif alerts|length < 5 %}
+            <h2 style="color:orange;">MEDIUM</h2>
         {% else %}
-
-            <div class="status-red">HIGH</div>
-
+            <h2 style="color:red;">HIGH</h2>
         {% endif %}
-
     </div>
 
-    <div class="status-card">
-
-        <h2>ACTIVE ALERTS</h2>
-
-        <h1>{{ alerts|length }}</h1>
-
+    <div class="card">
+        <h3>Security Alerts</h3>
+        <h2>{{ alerts|length }}</h2>
     </div>
 
-    <div class="status-card">
-
-        <h2>MONITOR STATUS</h2>
-
-        <div class="online">
-
-            <span class="dot"></span>
-
-            ACTIVE
-
-        </div>
-
+    <div class="card">
+        <h3>Running Processes</h3>
+        <h2>{{ processes|length }}</h2>
     </div>
 
-</section>
-
-<!-- ================= RECENT ALERTS ================= -->
-
-<section class="panel">
-
-    <h2>RECENT SECURITY ALERTS</h2>
-
-    {% if alerts %}
-
-    <table>
-
-        <tr>
-
-            <th>Attack</th>
-
-            <th>Severity</th>
-
-            <th>Process</th>
-
-            <th>PID</th>
-
-        </tr>
-
-        {% for alert in alerts %}
-
-        <tr>
-
-            <td>{{ alert.attack }}</td>
-
-            <td>{{ alert.severity }}</td>
-
-            <td>{{ alert.process }}</td>
-
-            <td>{{ alert.pid }}</td>
-
-        </tr>
-
-        {% endfor %}
-
-    </table>
-
-    {% else %}
-
-        <p>No active alerts detected.</p>
-
-    {% endif %}
-
-</section>
-
-<!-- ================= QUICK ACTIONS ================= -->
-<section class="panel">
-
-<h2>LIVE SYSTEM PERFORMANCE</h2>
-
-<div class="charts">
-
-<div class="chart-box">
-
-<h3>CPU Usage</h3>
-
-<canvas id="cpuChart"></canvas>
+    <div class="card">
+        <h3>Network Connections</h3>
+        <h2>{{ connections|length }}</h2>
+    </div>
 
 </div>
 
-<div class="chart-box">
+<!-- Alerts -->
+<div class="panel">
 
-<h3>Memory Usage</h3>
+<h2>🚨 Latest Security Alerts</h2>
 
-<canvas id="memoryChart"></canvas>
+<table id="alerts-table"></table>
+
+<tr>
+<th>Attack</th>
+<th>Severity</th>
+<th>Process</th>
+</tr>
+
+{% for alert in alerts %}
+
+<tr>
+
+<td>{{ alert.alert_type }}</td>
+
+<td>{{ alert.severity }}</td>
+
+<td>{{ alert.process_name }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
 
 </div>
 
+<!-- Processes -->
+<div class="panel">
+
+<h2>💻 Active Processes</h2>
+
+<table>
+
+<tr>
+<th>PID</th>
+<th>Process</th>
+<th>CPU</th>
+<th>Memory</th>
+</tr>
+
+{% for process in processes %}
+
+<tr>
+
+<td>{{ process.pid }}</td>
+
+<td>{{ process.name }}</td>
+
+<td>{{ process.cpu }}%</td>
+
+<td>{{ process.memory }}%</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
 </div>
 
-</section>
-<section class="panel">
+<!-- Connections -->
+<div class="panel">
 
-    <h2>📜 LIVE EVENT LOG</h2>
+<h2>🌐 Live Network Connections</h2>
 
-    <div class="terminal">
+<table>
 
-        {% if logs %}
+<tr>
 
-            {% for log in logs %}
+<th>Local IP</th>
 
-                <div>{{ log }}</div>
+<th>Remote IP</th>
 
-            {% endfor %}
+<th>Port</th>
 
-        {% else %}
+<th>Status</th>
 
-            <div>No events recorded.</div>
+</tr>
 
-        {% endif %}
+{% for conn in connections %}
 
-    </div>
+<tr>
 
-</section>
-<section class="quick-actions">
+<td>{{ conn.local_ip }}</td>
 
-    <a href="/scan" class="action-btn">
-    🔍 Scan System
-</a>
+<td>{{ conn.remote_ip }}</td>
 
-    <button>📊 Generate Report</button>
+<td>{{ conn.port }}</td>
 
-    <button>📥 Export Logs</button>
+<td>{{ conn.status }}</td>
 
-    <button>📧 Test Email</button>
+</tr>
 
-</section>
+{% endfor %}
 
-{% endblock %}
-<!-- Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</table>
 
-<!-- Dashboard JavaScript -->
+</div>
+
+<div class="panel">
+
+<h2>⚡ Quick Actions</h2>
+
+<a href="/scan" class="action-btn">Scan System</a>
+
+<a href="/alerts" class="action-btn">View Alerts</a>
+
+<a href="/logs" class="action-btn">Security Logs</a>
+
+</div>
 <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
 
-</body>
-</html>
+{% endblock %}

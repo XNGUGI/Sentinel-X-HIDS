@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+
+<h1>📊 Security Reports</h1>
+
+<div class="panel">
+
+    <h2>Available Reports</h2>
+
+    <table>
+
+        <tr>
+            <th>Report</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr>
+            <td>Threat Summary</td>
+            <td>Ready</td>
+            <td><button>Download</button></td>
+        </tr>
+
+        <tr>
+            <td>Incident Report</td>
+            <td>Ready</td>
+            <td><button>Download</button></td>
+        </tr>
+
+        <tr>
+            <td>System Health</td>
+            <td>Ready</td>
+            <td><button>Download</button></td>
+        </tr>
+
+    </table>
+
+</div>
+
+{% endblock %}
